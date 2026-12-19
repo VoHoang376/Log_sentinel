@@ -1,0 +1,16 @@
+id: rule-ssh-001
+title: SSH Brute Force Attempt
+description: Detects 5 or more failed SSH login attempts from the same IP within 60 seconds.
+level: high
+tags:
+  - attack.credential_access
+  - attack.t1110.001
+logsource:
+  source: linux_auth
+detection:
+  type: threshold
+  selection:
+    event_type: ssh_failed_login
+  group_by: src_ip
+  threshold: 5
+  timeframe: 60
